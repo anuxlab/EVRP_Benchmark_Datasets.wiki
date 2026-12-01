@@ -89,7 +89,7 @@ Node types: `d` depot, `f` charging station, `c` customer. `parse_solomon_evrptw
 
 ### What these checks are *not*
 
-They are **necessary structural conditions**, not feasibility proofs. Stronger semantic checks planned for the roadmap include:
+They are **necessary structural conditions**, not feasibility proofs. Stronger semantic checks — **now implemented as `evrp_bench.semantic` in v0.5.0** ([Ch15](Ch15-Ingestion-Framework-and-Roadmap)) — are:
 
 1. **Single-customer reachability.** Every customer $i$ must be reachable from the depot and return, possibly via a station:
 $$

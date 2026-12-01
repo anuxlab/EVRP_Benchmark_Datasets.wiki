@@ -4,18 +4,18 @@
 
 > **Design goal.** Anyone should be able to *discover, pull, validate, cite and filter* instances from many EVRP (and neighbouring routing/location) collections through one interface — with provenance and licence information attached automatically.
 
-Everything in this chapter is a **design blueprint** extending the existing `evrp_bench` package ([Ch07](Ch07-Data-Formats-and-Parsers)); code blocks are sketches, not yet released features.
+The access layer described in sections 2–6 is **implemented in repository version 0.5.0** (`evrp_bench.loader`, `semantic`, `cards`, `lock`, `export`, `cli`; see `docs/FRAMEWORK.md`). Adapter plug-ins (section 4), a canonical schema for *all* families (section 5) and solver adapters remain **design blueprints**.
 
 ## 1. What exists vs what is needed
 
 | Capability | Today | Needed for "pull anything" |
 |---|---|---|
-| Registry of sources | ✅ JSON, 15 records | per-dataset *cards* with typed parameters |
+| Registry of sources | ✅ JSON, 15 records + ✅ generated dataset cards (v0.5.0) | typed parameters for the 13 catalogue-only sets |
 | Acquisition | ✅ adapters + licence gates (script) | plugin interface, retries, resumable downloads |
 | Parsing | ✅ 2 formats | pluggable parsers + canonical schema |
-| Validation | ✅ structural | semantic rules, versioned rule sets |
-| User access | workflows, files | Python API + CLI + lockfile |
-| Reproducibility | manifests, checksums | snapshot releases with DOIs |
+| Validation | ✅ structural + ✅ semantic necessary conditions (v0.5.0) | nonlinear-charging, feasibility checkers |
+| User access | ✅ Python API + `evrp` CLI + lockfile (v0.5.0) | parsers for more formats |
+| Reproducibility | ✅ manifests, checksums, `evrp.lock.json` | snapshot releases with DOIs |
 
 ## 2. Architecture
 
@@ -49,33 +49,29 @@ flowchart TB
     API --> LOCK
 ```
 
-## 3. Dataset card — one file per source
+## 3. Dataset card — one file per source (implemented)
 
-```yaml
-# cards/EVRP-002.yaml
-id: EVRP-002
-name: Schneider–Goeke EVRPTW
-family: evrptw
-formulation:
-  energy: distance_proportional
-  charging: linear_full
-  time_windows: true
-  fleet: homogeneous
-  station_capacity: unlimited
-parameters:                  # typed, queryable
-  customers: [5, 10, 15, 21, 100]
-  stations: {min: 2, max: 21}
-  distributions: [c, r, rc]
-source:
-  adapter: mendeley
-  record: "10.17632/h3mrm5dhxw.1"
-licence: {spdx: CC-BY-NC-3.0, gate: verified, redistribute: true, commercial: review}
-citations: [schneider2014evrptw]
-parser: schneider_tabular
-checksum_policy: sha256
+Cards live in `data/cards/EVRP-*.json`, are **generated** from the registry and `acquisition/sources.json` (`evrp cards --write`) and checked for drift in CI (`evrp cards --check`). Real excerpt:
+
+```json
+{
+  "card_version": 1,
+  "id": "EVRP-002",
+  "name": "Schneider-Goeke E-VRPTW instances",
+  "problem_families": ["E-VRPTW", "E-CVRPTW"],
+  "source": {"adapter": null, "version": "Version 1 (2019)",
+             "url": "https://data.mendeley.com/datasets/h3mrm5dhxw/1", "destination": "data/raw/mendeley-evrptw"},
+  "doi": "10.17632/h3mrm5dhxw.1",
+  "published_instances": 92,
+  "compatibility": {"EVRPTW": "direct_fit", "EVRP": "conditional_fit (relax time windows)", "E-CVRP": "direct_fit"},
+  "licence": {"text": "CC BY-NC 3.0", "gate": "local_snapshot", "redistribute": null},
+  "citations": [{"id": "P01", "doi": "10.1287/trsc.2013.0490", "year": 2014}],
+  "parser": "schneider_evrptw_tabular",
+  "local": {"status": "locally_ingested_and_parser_validated", "instances": 92}
+}
 ```
 
-Cards turn "dataset knowledge" into data: the CLI, docs and workflow choice lists can all be *generated* from cards — which also fixes the static dispatch-list limitation ([Ch14](Ch14-Limitations-and-Reality-Gap)).
+Cards contain only what the registry and source records state — nothing is inferred. (The project uses JSON rather than YAML so the package keeps **zero runtime dependencies**.) Because cards are data, the CLI and docs can be generated from them, which is the route to fixing the static dispatch-list limitation ([Ch14](Ch14-Limitations-and-Reality-Gap)).
 
 ## 4. Adapter interface
 
@@ -108,27 +104,38 @@ class Instance:
 
 Rules: units are explicit; missing ≠ zero (use `None`); nothing is invented — if a source lacks windows, `time_windows is None` and `unsupported` is recorded ([Ch03](Ch03-EVRP-Variants-and-Taxonomy)).
 
-## 6. Using it — the target user experience
+## 6. Using it (implemented in v0.5.0)
 
 ```python
-import evrp
+import evrp_bench as evrp
 
-evrp.list(family="evrptw", customers=(10, 100))           # discover by parameters
-inst = evrp.load("EVRP-002/c101_21")                        # download+verify on demand
-print(inst.provenance.cite())                               # BibTeX with DOI
-for i in evrp.iter(family="e-cvrp", max_instances=5):       # filtered streaming
-    solve(i)                                                 # your solver
-evrp.export(inst, format="vrplib", path="c101_21.vrp")      # interop
+evrp.list_instances(dataset="EVRP-002", customers=(10, 100), time_windows=True)   # discover by parameters
+inst = evrp.load("EVRP-002/c101C10")                                              # canonical Instance
+evrp.check_instance(inst)["status"]                                               # semantic necessary conditions
+for i in evrp.iter_instances(dataset="EVRP-001", max_instances=5): ...            # filtered streaming
+print(evrp.bibtex_for(inst))                                                      # dataset + paper BibTeX
 ```
 
 ```text
-$ evrp list --family nonlinear-charging
-$ evrp pull EVRP-004 --licence-ok          # refuses manual_review sources
-$ evrp validate --level semantic data/
-$ evrp lock > evrp.lock                      # pin ids + sha256 for a paper
+$ evrp datasets                                   # cards: licence gate, local count, DOI
+$ evrp list --dataset EVRP-002 --customers 10:100 --time-windows
+$ evrp validate --semantic                        # whole local corpus
+$ evrp lock -o evrp.lock.json && evrp verify evrp.lock.json
+$ evrp export EVRP-001/E-n22-k4 --format vrplib   # CVRP relaxation, labelled as such
+$ evrp pull EVRP-003                              # refuses manual_review sources
 ```
 
-`evrp.lock` freezes dataset IDs, versions and checksums so a paper can state *exactly* which corpus it used — answering "can another researcher reproduce the same snapshot?".
+`evrp pull` **plans** an acquisition (licence gate, adapter, workflow command); downloading still happens in the licence-gated acquisition workflow. `evrp.lock.json` freezes instance IDs and SHA-256 so a paper states *exactly* which corpus it used — answering "can another researcher reproduce the same snapshot?".
+
+### The semantic checks
+
+For each instance, `check_instance` tests necessary conditions: demand $\le C$; time windows well-formed and reachable; and an **exact single-customer energy test** — build the graph on $\{\text{depot}\}\cup F$ with an edge when $h\,d\le Q$, take the depot's connected component $K$, and require $a,b\in K$ with
+
+$$
+h\,\big(d(a,i)+d(i,b)\big)\;\le\;Q .
+$$
+
+All 109 local instances pass with no warnings. That is a statement about necessary conditions only ([Ch14](Ch14-Limitations-and-Reality-Gap)).
 
 ## 7. Adding a dataset — checklist
 
@@ -140,7 +147,7 @@ $ evrp lock > evrp.lock                      # pin ids + sha256 for a paper
 6. Open a PR with the validation report attached; reviewer checks licence.
 7. Merge → registry, manifest and counts update **together**.
 
-A dataset is "integrated" only after all seven; "if redistribution rights are unclear, the correct state is licensing review — not integrated".
+A dataset is "integrated" only after all seven (`docs/FRAMEWORK.md` lists the code touch-points); "if redistribution rights are unclear, the correct state is licensing review — not integrated".
 
 ## 8. Roadmap
 

@@ -24,7 +24,8 @@ Electric fleets turn routing into a joint problem of **paths, energy, charging a
 | **Locally integrated** | 2 collections · **109** parser-validated instances |
 | **Workflows** | 4 (smoke · custom validation · acquisition · PR validation) |
 | **Latest strict validation** | 109 / 109 passed · 13 tests passed |
-| **Not yet done** | semantic feasibility checks · solver benchmarking · 13 catalogue-only collections |
+| **v0.5.0 adds** | `evrp` CLI + Python API · dataset cards · corpus lockfile · semantic checks (109/109 pass) |
+| **Not yet done** | solver benchmarking · feasibility proofs · 13 catalogue-only collections |
 
 ## 🧭 Reading paths
 
