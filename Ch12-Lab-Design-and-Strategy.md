@@ -6,15 +6,15 @@
 
 Production data platforms rely on a small set of engineering habits: declarative pipelines, isolated jobs, secrets injected at run-time, staged data, validation gates, artifact retention, failure notification and **reviewed** promotion into the main branch. The lab asks: *can those habits be exercised on free, ephemeral infrastructure well enough to make a benchmark platform trustworthy?*
 
-GitHub-hosted runners are the testbed. For public repositories a standard Linux runner offers 4 vCPUs, 16 GB RAM and 14 GB SSD, and its use is free [[96]](https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners: supported runners and hardware resources"); individual jobs are limited to 6 hours and artifacts are retained 90 days by default [[97]](https://docs.github.com/en/actions/reference/usage-limits-billing-and-administration "Actions usage limits, billing and administration (job time limit, artifact retention)"). In the supplied logs the runner image is an Ubuntu VM on x86-64 with Python 3.14.4 (strict run).
+GitHub-hosted runners are the testbed. For public repositories a standard Linux runner offers 4 vCPUs, 16 GB RAM and 14 GB SSD, and its use is free [[102]](https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners: supported runners and hardware resources"); individual jobs are limited to 6 hours and artifacts are retained 90 days by default [[103]](https://docs.github.com/en/actions/reference/usage-limits-billing-and-administration "Actions usage limits, billing and administration (job time limit, artifact retention)"). In the supplied logs the runner image is an Ubuntu VM on x86-64 with Python 3.14.4 (strict run).
 
 ## What the lab can and cannot simulate
 
 | Can simulate | Cannot (or only poorly) simulate |
 |---|---|
 | declarative workflows, inputs, matrix selections | persistent storage or a production object store |
-| isolated, ephemeral jobs; staged data; checksums | long-running research jobs (6-hour cap per job) [[97]](https://docs.github.com/en/actions/reference/usage-limits-billing-and-administration "Actions usage limits, billing and administration (job time limit, artifact retention)") |
-| secret injection and licence gates | HPC-scale benchmark campaigns (4 vCPU, 16 GB) [[96]](https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners: supported runners and hardware resources") |
+| isolated, ephemeral jobs; staged data; checksums | long-running research jobs (6-hour cap per job) [[103]](https://docs.github.com/en/actions/reference/usage-limits-billing-and-administration "Actions usage limits, billing and administration (job time limit, artifact retention)") |
+| secret injection and licence gates | HPC-scale benchmark campaigns (4 vCPU, 16 GB) [[102]](https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners: supported runners and hardware resources") |
 | parser, registry and corpus-inventory validation | real-time fleet operations, telematics, charger APIs |
 | artifacts, reports, PR-based promotion, issue triage | stable timing measurements (shared, variable hardware) |
 | deterministic dataset/instance selection | a live scheduler or streaming system |
@@ -97,6 +97,6 @@ GitHub's dispatch choice lists are authored in YAML and do not auto-track regist
 
 ## Further reading
 
-[[96]](https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners: supported runners and hardware resources") · [[97]](https://docs.github.com/en/actions/reference/usage-limits-billing-and-administration "Actions usage limits, billing and administration (job time limit, artifact retention)") · [[98]](https://github.com/anuxlab/EVRP_Benchmark_Datasets "anuxlab/EVRP_Benchmark_Datasets") · [[99]](https://github.com/anuxlab/EVRP_Benchmark_Datasets/actions "GitHub Actions runs — anuxlab/EVRP_Benchmark_Datasets")
+[[102]](https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners: supported runners and hardware resources") · [[103]](https://docs.github.com/en/actions/reference/usage-limits-billing-and-administration "Actions usage limits, billing and administration (job time limit, artifact retention)") · [[104]](https://github.com/anuxlab/EVRP_Benchmark_Datasets "anuxlab/EVRP_Benchmark_Datasets") · [[105]](https://github.com/anuxlab/EVRP_Benchmark_Datasets/actions "GitHub Actions runs — anuxlab/EVRP_Benchmark_Datasets")
 
 ⬅️ [Ch11](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/Ch11-Quick-Commerce-and-Supply-Chain-Networks) · ➡️ [Ch13](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/Ch13-Experimental-Results)

@@ -127,6 +127,17 @@ $ evrp pull EVRP-003                              # refuses manual_review source
 
 `evrp pull` **plans** an acquisition (licence gate, adapter, workflow command); downloading still happens in the licence-gated acquisition workflow. `evrp.lock.json` freezes instance IDs and SHA-256 so a paper states *exactly* which corpus it used — answering "can another researcher reproduce the same snapshot?".
 
+### Pulling by problem variant (v0.6.0)
+
+```text
+$ evrp variants --local                       # variant codes with local data, per pool
+$ evrp by-variant E-VRPTW                     # EVRP corpus + VRP-REP in one list
+$ evrp vrprep datasets --variant CVRP         # catalogued VRP-REP datasets
+$ evrp vrprep instances --variant VRPTW --time-windows --valid-only
+```
+
+The VRP-REP pool is filled by the *VRP-REP bulk acquisition* workflow (`discover` → `plan` → `download`, in batches, licence-gated) — see [Ch06](Ch06-Benchmark-Landscape).
+
 ### The semantic checks
 
 For each instance, `check_instance` tests necessary conditions: demand $\le C$; time windows well-formed and reachable; and an **exact single-customer energy test** — build the graph on $\{\text{depot}\}\cup F$ with an edge when $h\,d\le Q$, take the depot's connected component $K$, and require $a,b\in K$ with
@@ -196,7 +207,7 @@ Cards are human-reviewable in PRs, validated by schema, and can be one-file-per-
 
 <details><summary><b>Q2. How does this scale beyond EVRP?</b></summary>
 
-The same card/adapter/parser contract applies to CVRPLIB-style CVRP sets [[27]](http://vrp.galgos.inf.puc-rio.br/ "CVRPLIB — benchmark instances for the CVRP (Uchoa et al.)") [[4]](https://doi.org/10.1016/j.ejor.2016.08.012 "New benchmark instances for the Capacitated Vehicle Routing Problem, EJOR 257(3):845–858"), VRP-REP [[25]](https://www.vrp-rep.org/ "The Vehicle Routing Problem Repository"), facility-location libraries and the Amazon routing data [[40]](https://doi.org/10.1287/trsc.2022.1173 "2021 Amazon Last Mile Routing Research Challenge: Data Set, Transportation Science 58(1):8–11"). Only parsers and validators are domain-specific.
+The same card/adapter/parser contract applies to CVRPLIB-style CVRP sets [[33]](http://vrp.galgos.inf.puc-rio.br/ "CVRPLIB — benchmark instances for the CVRP (Uchoa et al.)") [[4]](https://doi.org/10.1016/j.ejor.2016.08.012 "New benchmark instances for the Capacitated Vehicle Routing Problem, EJOR 257(3):845–858"), VRP-REP [[25]](https://www.vrp-rep.org/ "The Vehicle Routing Problem Repository"), facility-location libraries and the Amazon routing data [[46]](https://doi.org/10.1287/trsc.2022.1173 "2021 Amazon Last Mile Routing Research Challenge: Data Set, Transportation Science 58(1):8–11"). Only parsers and validators are domain-specific.
 </details>
 
 <details><summary><b>Q3. What about datasets we may not redistribute?</b></summary>
@@ -206,11 +217,11 @@ Publish the card and a deterministic *fetch recipe*; `evrp pull` downloads from 
 
 <details><summary><b>Q4. How would solver benchmarking plug in?</b></summary>
 
-A `SolverAdapter` takes an `Instance` and returns a `Solution`; a checker validates battery, load, windows; results are stored with an immutable run manifest ([Ch19](Ch19-Research-Methodology)). Candidate engines: [[45]](https://doi.org/10.1287/ijoc.2023.0055 "PyVRP: a high-performance VRP solver package, INFORMS Journal on Computing 36(4):943–955") [[47]](https://developers.google.com/optimization/routing "Routing library documentation") [[44]](https://github.com/vidalt/HGS-CVRP "HGS-CVRP open-source implementation (GitHub)").
+A `SolverAdapter` takes an `Instance` and returns a `Solution`; a checker validates battery, load, windows; results are stored with an immutable run manifest ([Ch19](Ch19-Research-Methodology)). Candidate engines: [[51]](https://doi.org/10.1287/ijoc.2023.0055 "PyVRP: a high-performance VRP solver package, INFORMS Journal on Computing 36(4):943–955") [[53]](https://developers.google.com/optimization/routing "Routing library documentation") [[50]](https://github.com/vidalt/HGS-CVRP "HGS-CVRP open-source implementation (GitHub)").
 </details>
 
 ## Further reading
 
-[[52]](https://github.com/leonlan/VRPLIB "VRPLIB — Python reader/writer for VRP instance formats (GitHub)") · [[26]](https://www.vrp-rep.org/resources.html "VRP-REP resources and instance specifications") · [[23]](https://dimacs.rutgers.edu/programs/implementation-challenges/vehicle-routing/implementation-challenge-vehicle-routing/electric-vehicle-routing-problem "Implementation Challenge: Electric Vehicle Routing Problem (nonlinear charging, capacitated stations)") · [[45]](https://doi.org/10.1287/ijoc.2023.0055 "PyVRP: a high-performance VRP solver package, INFORMS Journal on Computing 36(4):943–955")
+[[58]](https://github.com/leonlan/VRPLIB "VRPLIB — Python reader/writer for VRP instance formats (GitHub)") · [[26]](https://www.vrp-rep.org/resources.html "VRP-REP resources and instance specifications") · [[23]](https://dimacs.rutgers.edu/programs/implementation-challenges/vehicle-routing/implementation-challenge-vehicle-routing/electric-vehicle-routing-problem "Implementation Challenge: Electric Vehicle Routing Problem (nonlinear charging, capacitated stations)") · [[51]](https://doi.org/10.1287/ijoc.2023.0055 "PyVRP: a high-performance VRP solver package, INFORMS Journal on Computing 36(4):943–955")
 
 ⬅️ [Ch14](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/Ch14-Limitations-and-Reality-Gap) · ➡️ [Ch16](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/Ch16-Industry-Adoption)

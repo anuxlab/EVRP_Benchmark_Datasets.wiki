@@ -30,7 +30,7 @@ That affine form is what lets load-dependent consumption stay linear: the produc
 
 ### Gradient and regenerative braking
 
-On downhill arcs $\sin\theta\lt 0$, so $F_{ij}$ can become negative. With regeneration efficiency $\eta_r\in[0,1]$ the energy is $e_{ij}=F_{ij}d_{ij}/\eta$ for $F_{ij}\ge0$ and $\eta_r F_{ij}d_{ij}$ for $F_{ij}\lt 0$ — a **non-convex** piecewise function, so batteries may *gain* charge on an arc. Altitude data are provided in the gradient-aware EVRPTW dataset [[32]](https://data.mendeley.com/datasets/srfdbp2twv/1 "Mendeley Data, doi:10.17632/srfdbp2twv.1") (EVRP-009).
+On downhill arcs $\sin\theta\lt 0$, so $F_{ij}$ can become negative. With regeneration efficiency $\eta_r\in[0,1]$ the energy is $e_{ij}=F_{ij}d_{ij}/\eta$ for $F_{ij}\ge0$ and $\eta_r F_{ij}d_{ij}$ for $F_{ij}\lt 0$ — a **non-convex** piecewise function, so batteries may *gain* charge on an arc. Altitude data are provided in the gradient-aware EVRPTW dataset [[38]](https://data.mendeley.com/datasets/srfdbp2twv/1 "Mendeley Data, doi:10.17632/srfdbp2twv.1") (EVRP-009).
 
 ![Charging function](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/images/fig-charging-curve.png)
 *Figure 4.1 — Left: constant-rate vs nonlinear charging. Right: time to charge 20 → 100 % computed from the two curves (72 vs 108 min). Original illustration; the curve is stylised, not measured.*
@@ -50,7 +50,7 @@ $$
 
 Because $g$ is concave, $g^{-1}$ is convex, and charging time is a *convex* function of the target level — so charging "just enough" at slow-taper stations is usually better than filling to 100 %. From Figure 4.1: $g^{-1}(20\%)=12$ min and $g^{-1}(100\%)=120$ min, giving 108 min versus 72 min under a straight-line model.
 
-**Multiple technologies.** Chargers of different power (slow/normal/fast) are modelled with one $g_s$ per technology [[12]](https://doi.org/10.1016/j.tre.2014.09.003 "A heuristic approach for the green VRP with multiple technologies and partial recharges, Transportation Research Part E 71:111–128"). **Heterogeneous station attributes** are provided in a recent dataset [[21]](https://www.mdpi.com/2306-5729/11/4/83 "Electric Vehicle Routing with Time Windows and Heterogeneous Charging-Station Attribute Dataset, Data 11(4):83") and station-specific energy differences in [[33]](https://data.mendeley.com/datasets/4ktbt29z5x/1 "Mendeley Data, doi:10.17632/4ktbt29z5x.1").
+**Multiple technologies.** Chargers of different power (slow/normal/fast) are modelled with one $g_s$ per technology [[12]](https://doi.org/10.1016/j.tre.2014.09.003 "A heuristic approach for the green VRP with multiple technologies and partial recharges, Transportation Research Part E 71:111–128"). **Heterogeneous station attributes** are provided in a recent dataset [[21]](https://www.mdpi.com/2306-5729/11/4/83 "Electric Vehicle Routing with Time Windows and Heterogeneous Charging-Station Attribute Dataset, Data 11(4):83") and station-specific energy differences in [[39]](https://data.mendeley.com/datasets/4ktbt29z5x/1 "Mendeley Data, doi:10.17632/4ktbt29z5x.1").
 
 ## 3. Capacitated stations: queueing enters routing
 
@@ -64,7 +64,7 @@ This is a *cumulative* constraint: unlike battery feasibility, it couples **diff
 
 ## 4. Electricity prices and vehicle-to-grid
 
-With time-of-use price $p(t)$ and charging power $P(t)\ge0$ (discharging $P(t)\lt 0$ under V2G) the energy cost over a stop is $\int_{a}^{b}p(t)P(t)\,dt$, discretised as $\sum_k p_k P_k\Delta$. Lin et al. study routing with charging **and discharging** under time-variant prices [[55]](https://doi.org/10.1016/j.trc.2021.103285 "Electric vehicle routing with charging/discharging under time-variant electricity prices, Transportation Research Part C 130:103285"), and a 2026 dataset extends EVRPTW instances with V2G and dynamic pricing [[31]](https://data.mendeley.com/datasets/dmnhggw478/1 "Mendeley Data, doi:10.17632/dmnhggw478.1") (EVRP-008). Degradation costs and grid constraints are further layers (see [Ch17](Ch17-Research-Directions)).
+With time-of-use price $p(t)$ and charging power $P(t)\ge0$ (discharging $P(t)\lt 0$ under V2G) the energy cost over a stop is $\int_{a}^{b}p(t)P(t)\,dt$, discretised as $\sum_k p_k P_k\Delta$. Lin et al. study routing with charging **and discharging** under time-variant prices [[61]](https://doi.org/10.1016/j.trc.2021.103285 "Electric vehicle routing with charging/discharging under time-variant electricity prices, Transportation Research Part C 130:103285"), and a 2026 dataset extends EVRPTW instances with V2G and dynamic pricing [[37]](https://data.mendeley.com/datasets/dmnhggw478/1 "Mendeley Data, doi:10.17632/dmnhggw478.1") (EVRP-008). Degradation costs and grid constraints are further layers (see [Ch17](Ch17-Research-Directions)).
 
 ## In the lab
 
@@ -94,6 +94,6 @@ Use a piecewise-linear $g$ with few segments (two or three capture the taper) an
 
 ## Further reading
 
-[[10]](https://doi.org/10.1016/j.trb.2017.02.004 "The electric vehicle routing problem with nonlinear charging function, Transportation Research Part B 103:87–110") · [[11]](https://doi.org/10.1287/trsc.2021.1111 "The Electric Vehicle Routing Problem with Capacitated Charging Stations, Transportation Science 56(2):460–482") · [[8]](https://doi.org/10.1016/j.trc.2016.01.013 "Partial recharge strategies for the EVRPTW, Transportation Research Part C 65:111–127") · [[55]](https://doi.org/10.1016/j.trc.2021.103285 "Electric vehicle routing with charging/discharging under time-variant electricity prices, Transportation Research Part C 130:103285") · [[19]](https://doi.org/10.1016/j.rser.2021.111567 "Electric vehicle routing problem: a systematic review and a new comprehensive model with nonlinear energy recharging and consumption, Renewable & Sustainable Energy Reviews")
+[[10]](https://doi.org/10.1016/j.trb.2017.02.004 "The electric vehicle routing problem with nonlinear charging function, Transportation Research Part B 103:87–110") · [[11]](https://doi.org/10.1287/trsc.2021.1111 "The Electric Vehicle Routing Problem with Capacitated Charging Stations, Transportation Science 56(2):460–482") · [[8]](https://doi.org/10.1016/j.trc.2016.01.013 "Partial recharge strategies for the EVRPTW, Transportation Research Part C 65:111–127") · [[61]](https://doi.org/10.1016/j.trc.2021.103285 "Electric vehicle routing with charging/discharging under time-variant electricity prices, Transportation Research Part C 130:103285") · [[19]](https://doi.org/10.1016/j.rser.2021.111567 "Electric vehicle routing problem: a systematic review and a new comprehensive model with nonlinear energy recharging and consumption, Renewable & Sustainable Energy Reviews")
 
 ⬅️ [Ch03](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/Ch03-EVRP-Variants-and-Taxonomy) · ➡️ [Ch05](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/Ch05-Solution-Methods)

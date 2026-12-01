@@ -13,7 +13,7 @@ Fill one card per experiment before running:
 | Question / hypothesis | "Partial recharging reduces cost on EVRP-002 c-instances" |
 | Dataset IDs + `evrp.lock` | `EVRP-002@sha256:…` |
 | Formulation | EVRPTW, linear charging, objective: distance |
-| Solver + version | e.g. PyVRP x.y [[45]](https://doi.org/10.1287/ijoc.2023.0055 "PyVRP: a high-performance VRP solver package, INFORMS Journal on Computing 36(4):943–955") |
+| Solver + version | e.g. PyVRP x.y [[51]](https://doi.org/10.1287/ijoc.2023.0055 "PyVRP: a high-performance VRP solver package, INFORMS Journal on Computing 36(4):943–955") |
 | Parameters + seeds | 10 seeds |
 | Stopping rule | 60 s wall-clock |
 | Hardware / runner image | stated, not assumed |
@@ -37,14 +37,14 @@ A solution is accepted only if an independent checker verifies, for each route: 
 
 - [ ] Same instances (checksums match).
 - [ ] Same objective and units; rounding stated.
-- [ ] Same time limit and comparable hardware; runner type recorded [[96]](https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners: supported runners and hardware resources").
+- [ ] Same time limit and comparable hardware; runner type recorded [[102]](https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners: supported runners and hardware resources").
 - [ ] Tuned parameters reported; tuning budget equal.
 - [ ] Seeds and software versions recorded.
 - [ ] Feasibility independently checked.
 
 ## 5. Reporting and citation
 
-Cite the dataset record **and** its paper (e.g. [[6]](https://doi.org/10.1287/trsc.2013.0490 "The Electric Vehicle-Routing Problem with Time Windows and Recharging Stations, Transportation Science 48(4):500–520") [[29]](https://data.mendeley.com/datasets/h3mrm5dhxw/1 "Mendeley Data, doi:10.17632/h3mrm5dhxw.1")), state the snapshot, and attach the `evrp.lock`. Archive final manifests and reports in a durable location because CI artifacts expire [[97]](https://docs.github.com/en/actions/reference/usage-limits-billing-and-administration "Actions usage limits, billing and administration (job time limit, artifact retention)").
+Cite the dataset record **and** its paper (e.g. [[6]](https://doi.org/10.1287/trsc.2013.0490 "The Electric Vehicle-Routing Problem with Time Windows and Recharging Stations, Transportation Science 48(4):500–520") [[35]](https://data.mendeley.com/datasets/h3mrm5dhxw/1 "Mendeley Data, doi:10.17632/h3mrm5dhxw.1")), state the snapshot, and attach the `evrp.lock`. Archive final manifests and reports in a durable location because CI artifacts expire [[103]](https://docs.github.com/en/actions/reference/usage-limits-billing-and-administration "Actions usage limits, billing and administration (job time limit, artifact retention)").
 
 ## Questions and answers
 

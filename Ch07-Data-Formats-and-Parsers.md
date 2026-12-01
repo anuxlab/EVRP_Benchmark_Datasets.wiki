@@ -143,6 +143,6 @@ Truncated or hand-edited files: the `STATIONS` header must equal the number of p
 
 ## Further reading
 
-[[52]](https://github.com/leonlan/VRPLIB "VRPLIB — Python reader/writer for VRP instance formats (GitHub)") (a Python reader for common VRP formats) · [[26]](https://www.vrp-rep.org/resources.html "VRP-REP resources and instance specifications") (instance specification) · [[28]](https://github.com/Mavrovouniotis/e-cvrp_benchmark_instances "e-cvrp_benchmark_instances (GitHub)")
+[[58]](https://github.com/leonlan/VRPLIB "VRPLIB — Python reader/writer for VRP instance formats (GitHub)") (a Python reader for common VRP formats) · [[26]](https://www.vrp-rep.org/resources.html "VRP-REP resources and instance specifications") (instance specification) · [[34]](https://github.com/Mavrovouniotis/e-cvrp_benchmark_instances "e-cvrp_benchmark_instances (GitHub)")
 
 ⬅️ [Ch06](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/Ch06-Benchmark-Landscape) · ➡️ [Ch08](https://github.com/anuxlab/EVRP_Benchmark_Datasets/wiki/Ch08-Frameworks-and-Tools)
